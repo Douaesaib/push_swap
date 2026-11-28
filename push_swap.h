@@ -1,0 +1,89 @@
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+# include <unistd.h>
+# include <stdlib.h>
+# include <stddef.h>
+
+typedef struct s_node
+{
+    int value;
+    int index;
+    struct s_node *prev;
+    struct s_node *next;
+} t_node;
+
+typedef struct s_stack
+{
+    t_node  *top;
+    t_node  *bottom;
+    int     size;
+} t_stack;
+
+typedef struct s_config
+{
+    int strategy;
+    int bench;
+    double disorder;
+    int	sa;
+	int	sb;
+	int	ss;
+	int	pa;
+	int	pb;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
+	int	total;
+} t_config;
+
+int	ft_sqrt(int n);
+
+void	assign_index(t_stack *a);
+
+void	free_stack(t_stack *stack);
+
+void	add_back(t_stack *stack, t_node *new);
+
+t_node *new_node(int value);
+
+void	ra(t_stack *a);
+
+void	rb(t_stack *b);
+
+void	rr(t_stack *a, t_stack *b);
+
+void    pb(t_stack *a, t_stack *b);
+
+void    pa(t_stack *a, t_stack *b);
+
+void    ss(t_stack *a, t_stack *b);
+
+void    sb(t_stack *b);
+
+void    sa(t_stack *a);
+
+void    rra(t_stack *a);
+
+void    rrb(t_stack *b);
+
+void	rr(t_stack *a, t_stack *b);
+
+int	parse_flags(int argc, char **argv, t_config *cfg);
+
+char	**ft_split(char const *s, char c);
+
+int is_duplicate(t_stack *a, int num);
+
+long    ft_atol(char *str);
+
+int is_valid_num(char *str);
+
+void    error_exit(char **tab, t_stack *a);
+
+void    free_split(char **tab);
+
+void	parse_args(int argc, char **argv, int start, t_stack *a);
+#endif

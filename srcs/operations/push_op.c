@@ -45,7 +45,7 @@ void    pa(t_stack *a, t_stack *b, t_config *cfg)
         if (cfg)
         {
             cfg->pa++;
-            cfg->total;
+            cfg->total++;
         }
     }
 }

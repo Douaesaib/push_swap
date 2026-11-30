@@ -49,27 +49,27 @@ void	add_back(t_stack *stack, t_node *new);
 
 t_node *new_node(int value);
 
-void	ra(t_stack *a);
+void	ra(t_stack *a, t_config *cfg);
 
-void	rb(t_stack *b);
+void	rb(t_stack *b, t_config *cfg);
 
-void	rr(t_stack *a, t_stack *b);
+void	rr(t_stack *a, t_stack *b, t_config *cfg);
 
-void    pb(t_stack *a, t_stack *b);
+void    pb(t_stack *a, t_stack *b, t_config *cfg);
 
-void    pa(t_stack *a, t_stack *b);
+void    pa(t_stack *a, t_stack *b, t_config *cfg);
 
-void    ss(t_stack *a, t_stack *b);
+void    ss(t_stack *a, t_stack *b, t_config *cfg);
 
-void    sb(t_stack *b);
+void    sb(t_stack *b, t_config *cfg);
 
-void    sa(t_stack *a);
+void    sa(t_stack *a, t_config *cfg);
 
-void    rra(t_stack *a);
+void    rra(t_stack *a, t_config *cfg);
 
-void    rrb(t_stack *b);
+void    rrb(t_stack *b, t_config *cfg);
 
-void	rr(t_stack *a, t_stack *b);
+void	rr(t_stack *a, t_stack *b, t_config *cfg);
 
 int	parse_flags(int argc, char **argv, t_config *cfg);
 
@@ -86,4 +86,6 @@ void    error_exit(char **tab, t_stack *a);
 void    free_split(char **tab);
 
 void	parse_args(int argc, char **argv, int start, t_stack *a);
+
+void	sort_medium(t_stack *a, t_stack *b, t_config *cfg);
 #endif

@@ -23,7 +23,7 @@ void    rra(t_stack *a, t_config *cfg)
 {
     if (rev_rotate(a))
     {
-        write(1, "rra\n", 3);
+        write(1, "rra\n", 4);
         if (cfg)
         {
             cfg->rra++;
@@ -36,7 +36,7 @@ void    rrb(t_stack *b, t_config *cfg)
 {
     if (rev_rotate(b))
     {
-        write(1, "rrb\n", 3);
+        write(1, "rrb\n", 4);
         if (cfg)
         {
             cfg->rrb++;

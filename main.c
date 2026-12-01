@@ -24,7 +24,11 @@ int main(int argc, char **argv)
 
 
     if (argc < 2)
+	{
+		write(1,"!\n",2);
         return (0);
+	}
+
 	init(&a, &b, &cfg);
 	start = parse_flags(argc, argv, &cfg);
 	if (start == -1)
@@ -33,14 +37,14 @@ int main(int argc, char **argv)
 		return (0);
 	parse_args(argc, argv, start, &a);
 	assign_index(&a);
-	sort_medium(&a, &b, &cfg);
-	// t_node *node;
-	// node = a.top;
-	// while (node)
-	// {
-	// 	printf("\nindex :%d | Value : %d", node->index, node->value);
-	// 	node = node->next;
-	// }
+	sort_simple(&a, &b, &cfg);
+	/*t_node *node;
+	node = a.top;
+	while (node)
+	{
+		printf("\nindex :%d | Value : %d\n", node->index, node->value);
+	 	node = node->next;
+	}*/
     free_stack(&a);
 	free_stack(&b);
 	return (0);

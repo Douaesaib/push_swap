@@ -14,7 +14,8 @@ SRCS = main.c \
        srcs/parsing/parse_args.c \
        srcs/parsing/parse_flags.c \
        srcs/stack/stack_utils.c \
-       srcs/sorting/sorting_medium.c
+       srcs/sorting/sorting_medium.c \
+       srcs/sorting/sorting_simple.c
 
 OBJS = $(SRCS:.c=.o)
 

@@ -88,4 +88,7 @@ void    free_split(char **tab);
 void	parse_args(int argc, char **argv, int start, t_stack *a);
 
 void	sort_medium(t_stack *a, t_stack *b, t_config *cfg);
+
+void	sort_simple(t_stack *a, t_stack *b, t_config *cfg);
+
 #endif

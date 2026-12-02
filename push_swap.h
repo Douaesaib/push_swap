@@ -7,25 +7,25 @@
 
 typedef struct s_node
 {
-    int value;
-    int index;
-    struct s_node *prev;
-    struct s_node *next;
+	int value;
+	int index;
+	struct s_node *prev;
+	struct s_node *next;
 } t_node;
 
 typedef struct s_stack
 {
-    t_node  *top;
-    t_node  *bottom;
-    int     size;
+	t_node  *top;
+	t_node  *bottom;
+	int     size;
 } t_stack;
 
 typedef struct s_config
 {
-    int strategy;
-    int bench;
-    double disorder;
-    int	sa;
+	int strategy;
+	int bench;
+	double disorder;
+	int	sa;
 	int	sb;
 	int	ss;
 	int	pa;
@@ -39,7 +39,7 @@ typedef struct s_config
 	int	total;
 } t_config;
 
-int	ft_sqrt(int n);
+int		ft_sqrt(int n);
 
 void	assign_index(t_stack *a);
 
@@ -71,15 +71,15 @@ void    rrb(t_stack *b, t_config *cfg);
 
 void	rr(t_stack *a, t_stack *b, t_config *cfg);
 
-int	parse_flags(int argc, char **argv, t_config *cfg);
+int		parse_flags(int argc, char **argv, t_config *cfg);
 
 char	**ft_split(char const *s, char c);
 
-int is_duplicate(t_stack *a, int num);
+int		is_duplicate(t_stack *a, int num);
 
 long    ft_atol(char *str);
 
-int is_valid_num(char *str);
+int		is_valid_num(char *str);
 
 void    error_exit(char **tab, t_stack *a);
 
@@ -90,5 +90,9 @@ void	parse_args(int argc, char **argv, int start, t_stack *a);
 void	sort_medium(t_stack *a, t_stack *b, t_config *cfg);
 
 void	sort_simple(t_stack *a, t_stack *b, t_config *cfg);
+
+int		is_sorted(t_stack *a);
+
+void	sort_adaptive(t_stack *a, t_stack *b, t_config *cfg);
 
 #endif

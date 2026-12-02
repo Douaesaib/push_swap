@@ -14,7 +14,6 @@ static	void init(t_stack *a, t_stack *b, t_config *cfg)
 
 }
 
-
 int main(int argc, char **argv)
 {
     t_stack		a;
@@ -37,7 +36,7 @@ int main(int argc, char **argv)
 		return (0);
 	parse_args(argc, argv, start, &a);
 	assign_index(&a);
-	sort_simple(&a, &b, &cfg);
+	sort_adaptive(&a, &b, &cfg);
 	/*t_node *node;
 	node = a.top;
 	while (node)

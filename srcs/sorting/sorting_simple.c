@@ -63,7 +63,7 @@ void	sort_simple(t_stack *a, t_stack *b, t_config *cfg)
 	int	target;
 	int	pos;
 
-	if (!a || !b || a->size < 2)
+	if (!a || !b || a->size < 2 || is_sorted(a))
 		return ;
 	target = 0;
 	pos = 0;

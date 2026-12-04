@@ -12,7 +12,6 @@ SRCS = main.c \
        srcs/parsing/ft_split.c \
        srcs/parsing/parse_args_utils.c \
        srcs/parsing/parse_args.c \
-       srcs/parsing/parse_flags.c \
        srcs/stack/stack_utils.c \
        srcs/sorting/sorting_medium.c
 

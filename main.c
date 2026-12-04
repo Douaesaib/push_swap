@@ -20,18 +20,14 @@ int main(int argc, char **argv)
     t_stack		a;
     t_stack		b;
     t_config	cfg;
-	int			start;
 
 
     if (argc < 2)
         return (0);
 	init(&a, &b, &cfg);
-	start = parse_flags(argc, argv, &cfg);
-	if (start == -1)
-		error_exit(NULL, NULL);
-	if (start >= argc)
+	parse_args(argc, argv, &a, &cfg);
+	if (a.size == 0)
 		return (0);
-	parse_args(argc, argv, start, &a);
 	assign_index(&a);
 	sort_medium(&a, &b, &cfg);
 	// t_node *node;

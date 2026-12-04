@@ -71,8 +71,6 @@ void    rrb(t_stack *b, t_config *cfg);
 
 void	rr(t_stack *a, t_stack *b, t_config *cfg);
 
-int	parse_flags(int argc, char **argv, t_config *cfg);
-
 char	**ft_split(char const *s, char c);
 
 int is_duplicate(t_stack *a, int num);
@@ -85,7 +83,8 @@ void    error_exit(char **tab, t_stack *a);
 
 void    free_split(char **tab);
 
-void	parse_args(int argc, char **argv, int start, t_stack *a);
+void parse_args(int argc, char **argv, t_stack *a, t_config *cfg);
 
 void	sort_medium(t_stack *a, t_stack *b, t_config *cfg);
+
 #endif

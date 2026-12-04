@@ -39,9 +39,9 @@ static size_t	count_word(char const *str, char c)
 	count = 0;
 	while (str[i] != '\0')
 	{
-		if (str[i] == c)
+		if (str[i] == c || (str[i] >= 9 && str[i] <= 13))
 			start = 0;
-		if (str[i] != c && start == 0)
+		if (!(str[i] == c || (str[i] >= 9 && str[i] <= 13)) && start == 0)
 		{
 			count++;
 			start = 1;
@@ -73,12 +73,12 @@ static char	**remp_tab(char **tab, const char *s, char c)
 	start = 0;
 	while (s[i] != '\0')
 	{
-		while (s[i] == c)
+		while (s[i] == c || (s[i] >= 9 && s[i] <= 13))
 			i++;
 		if (s[i] == '\0')
 			break ;
 		start = i;
-		while (s[i] != c && s[i] != '\0')
+		while (!(s[i] == c || (s[i] >= 9 && s[i] <= 13)) && s[i] != '\0')
 			i++;
 		tab[j] = ft_substr(s, start, (i - start));
 		if (!tab[j])

@@ -87,4 +87,23 @@ void parse_args(int argc, char **argv, t_stack *a, t_config *cfg);
 
 void	sort_medium(t_stack *a, t_stack *b, t_config *cfg);
 
+void	sort_simple(t_stack *a, t_stack *b, t_config *cfg);
+
+void	sort_adaptive(t_stack *a, t_stack *b, t_config *cfg);
+
+int is_sorted(t_stack *a);
+
+void	ft_putchar_fd(char c, int fd);
+
+void	ft_putstr_fd(char *s, int fd);
+
+void	ft_putnbr_fd(int n, int fd);
+
+void    print_disorder(t_config *cfg);
+
+void	print_strategy(t_config *cfg);
+
+void	print_bench(t_config *cfg);
+
+double compute_disorder(t_stack *a);
 #endif

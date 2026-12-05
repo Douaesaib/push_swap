@@ -35,14 +35,16 @@ int main(int argc, char **argv)
 
 
     if (argc < 2)
+	{
         return (0);
+	}
 	init(&a, &b, &cfg);
 	parse_args(argc, argv, &a, &cfg);
 	if (a.size == 0)
 		return (0);
 	assign_index(&a);
 	cfg.disorder = compute_disorder(&a);
-	sort_medium(&a, &b, &cfg);
+	sort_complex(&a, &b, &cfg);
 	if (cfg.bench != 0)
 		print_bench(&cfg);
     free_stack(&a);

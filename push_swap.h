@@ -77,13 +77,13 @@ int is_duplicate(t_stack *a, int num);
 
 long    ft_atol(char *str);
 
-int is_valid_num(char *str);
+int     is_valid_num(char *str);
 
 void    error_exit(char **tab, t_stack *a);
 
 void    free_split(char **tab);
 
-void parse_args(int argc, char **argv, t_stack *a, t_config *cfg);
+void    parse_args(int argc, char **argv, t_stack *a, t_config *cfg);
 
 void	sort_medium(t_stack *a, t_stack *b, t_config *cfg);
 
@@ -91,7 +91,7 @@ void	sort_simple(t_stack *a, t_stack *b, t_config *cfg);
 
 void	sort_adaptive(t_stack *a, t_stack *b, t_config *cfg);
 
-int is_sorted(t_stack *a);
+int     is_sorted(t_stack *a);
 
 void	ft_putchar_fd(char c, int fd);
 
@@ -103,7 +103,9 @@ void    print_disorder(t_config *cfg);
 
 void	print_strategy(t_config *cfg);
 
-void	print_bench(t_config *cfg);
+void    print_bench(t_config *cfg);
 
-double compute_disorder(t_stack *a);
+double  compute_disorder(t_stack *a);
+
+void    sort_complex(t_stack *a, t_stack *b, t_config *cfg);
 #endif

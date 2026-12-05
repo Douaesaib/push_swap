@@ -18,7 +18,8 @@ SRCS = main.c \
        srcs/sorting/sorting_adaptive.c \
        srcs/sorting/is_sorted.c \
        srcs/bench/bench_utils.c \
-       srcs/bench/bench.c
+       srcs/bench/bench.c \
+       srcs/sorting/sorting_complex.c
 
 OBJS = $(SRCS:.c=.o)
 

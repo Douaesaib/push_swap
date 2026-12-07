@@ -1,10 +1,10 @@
 #include "push_swap.h"
 
-static int  get_max_bit(t_stack *a)
+static int	get_max_bit(t_stack *a)
 {
-	t_node    *curr;
-	int        max_indx;
-	int        bits;
+	t_node	*curr;
+	int		max_indx;
+	int		bits;
 
 	bits = 0;
 	curr = a->top;
@@ -20,16 +20,40 @@ static int  get_max_bit(t_stack *a)
 	return (bits);
 }
 
-static void    sort_by_bit(t_stack *a, t_stack *b, t_config *cfg, int bit)
+static int	has_mixed_bits(t_stack *a, int bit)
 {
-	int    size;
-	int    i;
+	t_node	*curr;
+	int		has_zero;
+	int		has_one;
 
+	has_zero = 0;
+	has_one = 0;
+	curr = a->top;
+	while (curr)
+	{
+		if (((curr->index >> bit) & 1) == 1)
+			has_one = 1;
+		else
+			has_zero = 1;
+		if (has_zero && has_one)
+			return (1);
+		curr = curr->next;
+	}
+	return (0);
+}
+
+static void	sort_by_bit(t_stack *a, t_stack *b, t_config *cfg, int bit)
+{
+	int	size;
+	int	i;
+
+	if (!has_mixed_bits(a, bit))
+		return ;
 	size = a->size;
 	i = 0;
 	while (i < size)
 	{
-		if (((a->top->index) >> bit) & 1)
+		if (((a->top->index >> bit) & 1) == 1)
 			ra(a, cfg);
 		else
 			pb(a, b, cfg);
@@ -41,8 +65,8 @@ static void    sort_by_bit(t_stack *a, t_stack *b, t_config *cfg, int bit)
 
 void	sort_complex(t_stack *a, t_stack *b, t_config *cfg)
 {
-	int    max_bits;
-	int    i;
+	int	max_bits;
+	int	i;
 
 	if (!a || !b || !a->top || a->size < 2 || is_sorted(a))
 		return ;
@@ -50,10 +74,9 @@ void	sort_complex(t_stack *a, t_stack *b, t_config *cfg)
 	i = 0;
 	while (i < max_bits)
 	{
-		if (is_sorted(a))
-			break ;
 		sort_by_bit(a, b, cfg, i);
+		if (is_sorted(a) && b->size == 0)
+			break ;
 		i++;
 	}
-
 }

@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-static  int rev_rotate(t_stack *stack)
+int rev_rotate(t_stack *stack)
 {
     t_node *last;
 
@@ -54,7 +54,7 @@ void    rrr(t_stack *a, t_stack *b, t_config *cfg)
     rr_b = rev_rotate(b);
     if (rr_a || rr_b)
     {
-        write(1, "rr\n", 3);
+        write(1, "rrr\n", 3);
         if (cfg)
         {
             cfg->rrr++;

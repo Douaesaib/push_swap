@@ -34,6 +34,7 @@ BONUS_SRCS = bonus/checker.c \
              srcs/sorting/is_sorted.c \
              bonus/get_next_line.c \
              bonus/get_next_line_utils.c \
+             bonus/checker_utils.c
 
 OBJS = $(SRCS:.c=.o)
 BONUS_OBJS = $(BONUS_SRCS:.c=.o)

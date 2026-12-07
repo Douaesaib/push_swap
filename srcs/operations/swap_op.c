@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-static int swap(t_stack *s)
+int swap(t_stack *s)
 {
     int tempvalue;
     int tempindex;

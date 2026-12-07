@@ -108,4 +108,12 @@ void    print_bench(t_config *cfg);
 double  compute_disorder(t_stack *a);
 
 void    sort_complex(t_stack *a, t_stack *b, t_config *cfg);
+
+int push(t_stack *src, t_stack *dst);
+
+int rev_rotate(t_stack *stack);
+
+int rotate(t_stack *stack);
+
+int swap(t_stack *s);
 #endif

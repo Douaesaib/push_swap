@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-static int rotate(t_stack *stack)
+int rotate(t_stack *stack)
 {
     t_node  *first;
 

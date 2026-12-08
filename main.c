@@ -1,7 +1,7 @@
 #include "push_swap.h"
 #include <stdio.h>
 
-static	void init(t_stack *a, t_stack *b, t_config *cfg)
+static void init(t_stack *a, t_stack *b, t_config *cfg)
 {
 	a->top = NULL;
 	a->bottom = NULL;

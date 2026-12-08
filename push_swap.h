@@ -116,4 +116,11 @@ int rev_rotate(t_stack *stack);
 int rotate(t_stack *stack);
 
 int swap(t_stack *s);
+
+int	read_instructions(t_stack *a, t_stack *b);
+
+int exec_instructions(t_stack *a, t_stack *b, char *line);
+
+int	ft_strcmp(const char *s1, const char *s2);
+
 #endif

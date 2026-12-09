@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sorting_simple.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dsaib <dsaib@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 17:49:42 by dsaib             #+#    #+#             */
+/*   Updated: 2026/12/09 19:02:56 by dsaib            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-void move_value(t_stack *a, int pos, t_config *cfg)
+void	move_value(t_stack *a, int pos, t_config *cfg)
 {
 	int	steps;
 
@@ -13,7 +25,7 @@ void move_value(t_stack *a, int pos, t_config *cfg)
 			pos--;
 		}
 	}
-	else 
+	else
 	{
 		steps = a->size - pos;
 		while (steps > 0)
@@ -41,9 +53,9 @@ int	get_min_indx(t_stack *a, int target)
 	return (-1);
 }
 
-void sort_three(t_stack *a, t_config *cfg)
+void	sort_three(t_stack *a, t_config *cfg)
 {
-	int first;
+	int	first;
 	int	second;
 	int	third;
 
@@ -82,5 +94,5 @@ void	sort_simple(t_stack *a, t_stack *b, t_config *cfg)
 	}
 	sort_three(a, cfg);
 	while (b->size > 0)
-		pa(a, b, cfg);	
+		pa(a, b, cfg);
 }

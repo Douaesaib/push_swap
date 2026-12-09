@@ -1,17 +1,29 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dsaib <dsaib@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 19:16:03 by dsaib             #+#    #+#             */
+/*   Updated: 2026/12/09 19:20:03 by dsaib            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-t_node *new_node(int value)
+t_node	*new_node(int value)
 {
-    t_node *node;
+	t_node	*node;
 
 	node = malloc(sizeof(t_node));
-    if (!node)
-        return (NULL);
-    node->value = value;
-    node->index = -1;
-    node->prev = NULL;
-    node->next = NULL;
-    return (node);
+	if (!node)
+		return (NULL);
+	node->value = value;
+	node->index = -1;
+	node->prev = NULL;
+	node->next = NULL;
+	return (node);
 }
 
 void	add_back(t_stack *stack, t_node *new)

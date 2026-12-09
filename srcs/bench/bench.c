@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   bench.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dsaib <dsaib@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 19:20:51 by dsaib             #+#    #+#             */
+/*   Updated: 2026/12/09 19:21:20 by dsaib            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static void	print_ops_a(t_config *cfg)
@@ -31,6 +43,7 @@ static void	print_ops_b(t_config *cfg)
 	ft_putnbr_fd(cfg->rrr, 2);
 	ft_putchar_fd('\n', 2);
 }
+
 void	print_bench(t_config *cfg)
 {
 	if (!cfg || !cfg->bench)
@@ -40,7 +53,3 @@ void	print_bench(t_config *cfg)
 	print_ops_a(cfg);
 	print_ops_b(cfg);
 }
-
-
-
-

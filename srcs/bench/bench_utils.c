@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   bench_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dsaib <dsaib@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 19:21:30 by dsaib             #+#    #+#             */
+/*   Updated: 2026/12/09 19:22:45 by dsaib            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	ft_putchar_fd(char c, int fd)
@@ -33,9 +45,9 @@ void	ft_putnbr_fd(int n, int fd)
 	ft_putchar_fd((n % 10) + '0', fd);
 }
 
-void    print_disorder(t_config *cfg)
+void	print_disorder(t_config *cfg)
 {
-    double	pct;
+	double	pct;
 	int		whole;
 	int		frac;
 
@@ -43,7 +55,7 @@ void    print_disorder(t_config *cfg)
 		return ;
 	pct = cfg->disorder * 100.0;
 	whole = (int) pct;
-	frac = (int) (((pct - whole) * 100.0) + 0.5);
+	frac = (int)(((pct - whole) * 100.0) + 0.5);
 	if (frac == 100)
 	{
 		whole += 1;
@@ -83,4 +95,3 @@ void	print_strategy(t_config *cfg)
 	ft_putnbr_fd(cfg->total, 2);
 	ft_putchar_fd('\n', 2);
 }
-

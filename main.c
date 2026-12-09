@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dsaib <dsaib@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 19:23:38 by dsaib             #+#    #+#             */
+/*   Updated: 2026/12/09 19:25:30 by dsaib            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-static void init(t_stack *a, t_stack *b, t_config *cfg)
+static void	init(t_stack *a, t_stack *b, t_config *cfg)
 {
 	a->top = NULL;
 	a->bottom = NULL;
@@ -45,14 +57,14 @@ static void	dispatch_sort(t_stack *a, t_stack *b, t_config *cfg)
 		sort_adaptive(a, b, cfg);
 }
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
-    t_stack		a;
-    t_stack		b;
-    t_config	cfg;
+	t_stack		a;
+	t_stack		b;
+	t_config	cfg;
 
-    if (argc < 2)
-        return (0);
+	if (argc < 2)
+		return (0);
 	init(&a, &b, &cfg);
 	parse_args(argc, argv, &a, &cfg);
 	if (a.size == 0)
@@ -66,7 +78,7 @@ int main(int argc, char **argv)
 	dispatch_sort(&a, &b, &cfg);
 	if (cfg.bench != 0)
 		print_bench(&cfg);
-    free_stack(&a);
+	free_stack(&a);
 	free_stack(&b);
 	return (0);
 }

@@ -69,7 +69,7 @@ void    rra(t_stack *a, t_config *cfg);
 
 void    rrb(t_stack *b, t_config *cfg);
 
-void	rr(t_stack *a, t_stack *b, t_config *cfg);
+void    rrr(t_stack *a, t_stack *b, t_config *cfg);
 
 char	**ft_split(char const *s, char c);
 

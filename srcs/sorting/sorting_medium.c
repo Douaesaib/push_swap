@@ -68,7 +68,7 @@ void	sort_medium(t_stack *a, t_stack *b, t_config *cfg)
 {
 	int range;
 
-	if (!a || !b || a->size < 1)
+	if (!a || !b || a->size < 2 || is_sorted(a))
 		return ;
 	range = (ft_sqrt(a->size) * 3) / 2;
 	push_chunks_to_b(a, b, cfg, range);

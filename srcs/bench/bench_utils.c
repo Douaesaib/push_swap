@@ -43,7 +43,12 @@ void    print_disorder(t_config *cfg)
 		return ;
 	pct = cfg->disorder * 100.0;
 	whole = (int) pct;
-	frac = (int) ((pct - whole) * 100.0);
+	frac = (int) (((pct - whole) * 100.0) + 0.5);
+	if (frac == 100)
+	{
+		whole += 1;
+		frac = 0;
+	}
 	ft_putstr_fd("[bench]  disorder: ", 2);
 	ft_putnbr_fd(whole, 2);
 	ft_putchar_fd('.', 2);

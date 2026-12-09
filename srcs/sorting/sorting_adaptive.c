@@ -32,11 +32,16 @@ void	sort_adaptive(t_stack *a, t_stack *b, t_config *cfg)
     double  disorder;
     if (!a || a->size < 2 || is_sorted(a))
         return ;
+    if (a->size <= 5)
+    {
+        sort_simple(a, b, cfg);
+        return ;
+    }
     disorder = compute_disorder(a);
     if (disorder < 0.2)
         sort_simple(a, b, cfg);
     else if (disorder < 0.5)
         sort_medium(a, b, cfg);
-    // else
-    //   sort_complex(a, b, cfg);
+    else
+        sort_complex(a, b, cfg);
 }

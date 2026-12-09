@@ -4,7 +4,7 @@ int is_sorted(t_stack *a)
 {
     t_node  *current;
 
-    if (!a || a->size < 0 || !a->top)
+    if (!a || a->size <= 1 || !a->top)
         return (1);
     current = a->top;
     while (current->next)

@@ -1,5 +1,6 @@
 #include "push_swap.h"
 #include "get_next_line.h"
+
 static int exec_swap_push(t_stack *a, t_stack *b, char *line)
 {
 	if (ft_strcmp(line, "sa\n") == 0)

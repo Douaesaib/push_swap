@@ -61,6 +61,7 @@ int main(int argc, char **argv)
         return (0);
     init_stacks(&a, &b);
     parse_checker_args(argc, argv, &a);
+	assign_index(&a);
     res = read_instructions(&a, &b);
 	if (res == 0)
 	{

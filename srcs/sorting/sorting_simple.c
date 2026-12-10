@@ -6,7 +6,7 @@
 /*   By: dsaib <dsaib@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 17:49:42 by dsaib             #+#    #+#             */
-/*   Updated: 2026/12/09 19:02:56 by dsaib            ###   ########.fr       */
+/*   Updated: 2026/12/10 15:55:27 by dsaib            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,25 +14,10 @@
 
 void	move_value(t_stack *a, int pos, t_config *cfg)
 {
-	int	steps;
-
-	steps = 0;
-	if (pos <= a->size / 2)
+	while (pos > 0)
 	{
-		while (pos > 0)
-		{
-			ra(a, cfg);
-			pos--;
-		}
-	}
-	else
-	{
-		steps = a->size - pos;
-		while (steps > 0)
-		{
-			rra(a, cfg);
-			steps--;
-		}
+		ra(a, cfg);
+		pos--;
 	}
 }
 

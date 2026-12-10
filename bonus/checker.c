@@ -1,6 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   checker.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dsaib <dsaib@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 19:42:13 by dsaib             #+#    #+#             */
+/*   Updated: 2026/12/09 19:51:19 by dsaib            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 #include "get_next_line.h"
-
 
 static void	init_stacks(t_stack *a, t_stack *b)
 {
@@ -12,9 +23,9 @@ static void	init_stacks(t_stack *a, t_stack *b)
 	b->size = 0;
 }
 
-static void add_checker_num(char *str, char **split, t_stack *a)
+static void	add_checker_num(char *str, char **split, t_stack *a)
 {
-    t_node	*node;
+	t_node	*node;
 	long	n;
 
 	if (!is_valid_num(str))
@@ -25,10 +36,10 @@ static void add_checker_num(char *str, char **split, t_stack *a)
 	node = new_node(n);
 	if (!node)
 		error_exit(split, a);
-	add_back(a,	node);
+	add_back(a, node);
 }
 
-static void parse_checker_args(int argc, char **argv, t_stack *a)
+static void	parse_checker_args(int argc, char **argv, t_stack *a)
 {
 	int		i;
 	int		j;
@@ -51,18 +62,18 @@ static void parse_checker_args(int argc, char **argv, t_stack *a)
 	}
 }
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
-    t_stack a;
-    t_stack b;
-	int	res;
+	t_stack	a;
+	t_stack	b;
+	int		res;
 
-    if (argc < 2)
-        return (0);
-    init_stacks(&a, &b);
-    parse_checker_args(argc, argv, &a);
+	if (argc < 2)
+		return (0);
+	init_stacks(&a, &b);
+	parse_checker_args(argc, argv, &a);
 	assign_index(&a);
-    res = read_instructions(&a, &b);
+	res = read_instructions(&a, &b);
 	if (res == 0)
 	{
 		write(2, "Error\n", 6);
@@ -78,4 +89,3 @@ int main(int argc, char **argv)
 	free_stack(&b);
 	return (0);
 }
-

@@ -1,7 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   checker_utils.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dsaib <dsaib@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 19:52:11 by dsaib             #+#    #+#             */
+/*   Updated: 2026/12/09 19:53:11 by dsaib            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 #include "get_next_line.h"
 
-static int exec_swap_push(t_stack *a, t_stack *b, char *line)
+static int	exec_swap_push(t_stack *a, t_stack *b, char *line)
 {
 	if (ft_strcmp(line, "sa\n") == 0)
 		swap(a);
@@ -20,6 +32,7 @@ static int exec_swap_push(t_stack *a, t_stack *b, char *line)
 		return (0);
 	return (1);
 }
+
 static int	exec_rotate(t_stack *a, t_stack *b, char *line)
 {
 	if (ft_strcmp(line, "ra\n") == 0)
@@ -45,13 +58,13 @@ static int	exec_rotate(t_stack *a, t_stack *b, char *line)
 	return (1);
 }
 
-int exec_instructions(t_stack *a, t_stack *b, char *line)
+int	exec_instructions(t_stack *a, t_stack *b, char *line)
 {
 	if (!a || !b || !line)
 		return (0);
 	if (exec_rotate(a, b, line) || exec_swap_push(a, b, line))
 		return (1);
-	else 
+	else
 		return (0);
 }
 
